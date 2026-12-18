@@ -415,4 +415,32 @@ if (
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  const deck = document.querySelector("[data-deck]");
+  if (deck) {
+    const total = Number(deck.dataset.total) || 1;
+    const img = deck.querySelector("img");
+    const count = deck.querySelector("[data-count]");
+    let index = 0;
+
+    function show(next) {
+      index = (next + total) % total;
+      const n = String(index + 1).padStart(2, "0");
+      img.src = `assets/buoy/slide-${n}.jpg?v=full`;
+      img.alt = `Buoy pitch, slide ${index + 1} of ${total}`;
+      if (count) count.textContent = n;
+    }
+
+    deck.querySelector("[data-prev]")?.addEventListener("click", () => show(index - 1));
+    deck.querySelector("[data-next]")?.addEventListener("click", () => show(index + 1));
+    deck.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        show(index + 1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        show(index - 1);
+      }
+    });
+  }
 }

@@ -24,7 +24,7 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=writing3" />
+    <link rel="stylesheet" href="styles.css?v=arrows2" />
   </head>
   <body class="page-home">
     <div class="grain" aria-hidden="true"></div>
@@ -130,6 +130,42 @@
           </aside>
         </section>
 
+        <section class="block case-block" id="buoy">
+          <header class="block-header">
+            <h2>Buoy</h2>
+          </header>
+          <p class="case-lead">Medication helps Sam focus. It does not get the essay done.</p>
+          <div class="case-points">
+            <article>
+              <p><span>Persona</span></p>
+              <h3>Out of bed at 7:55</h3>
+              <p>He bargains from 6:10 to 7. Class is what gets him up. Four hours of robot-pathfinding videos later, the essay is an hour late.</p>
+            </article>
+            <article>
+              <p><span>The gap</span></p>
+              <h3>Tools that assume a routine</h3>
+              <p>Planners, Forest, Habitica, and Routinery expect a routine he can already keep. Tiimo still asks him to build the structure he cannot hold.</p>
+            </article>
+            <article>
+              <p><span>Buoy</span></p>
+              <h3>The app does the holding</h3>
+              <p>The calendar moves the day when his focus shows up. The pressure bar locks YouTube during the essay, then gives the app back as he works.</p>
+            </article>
+          </div>
+          <div class="deck" data-deck data-total="23" tabindex="0">
+            <div class="deck-stage">
+              <img src="assets/buoy/slide-01.jpg?v=full" alt="Buoy pitch, slide 1 of 23" width="1440" height="810">
+              <button type="button" class="deck-nav deck-prev" data-prev aria-label="Previous slide">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.25 4 L5.75 8 L10.25 12" /></svg>
+              </button>
+              <button type="button" class="deck-nav deck-next" data-next aria-label="Next slide">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.75 4 L10.25 8 L5.75 12" /></svg>
+              </button>
+            </div>
+            <p class="deck-count"><span data-count>01</span> / 23</p>
+          </div>
+        </section>
+
         <section class="block" id="work">
           <header class="block-header">
             <h2>Work</h2>
@@ -150,15 +186,15 @@
                   <div class="work-row-content">
                     <p class="work-meta">
                       <span class="work-dates">2026 – Present</span>
-                      <span class="role-focus">React · .NET · home systems</span>
+                      <span class="role-focus">React · .NET · Home Systems</span>
                     </p>
                     <div class="work-product">
                       <h4>Home maintenance platform</h4>
                       <p>Turns property data, public records, and homeowner documents into automated home profiles and maintenance recommendations.</p>
                     </div>
                     <ul class="bullets">
-                      <li>Designing data models and ingestion pipelines for property APIs, public records, and homeowner documents.</li>
-                      <li>Experimenting with LLM outputs, evaluation, and AI-assisted workflow automation.</li>
+                      <li>Building the models and pipelines that turn property records and homeowner documents into a home profile.</li>
+                      <li>Testing LLM outputs, how to score them, and where they can take work off the team.</li>
                     </ul>
                   </div>
                 </div>
@@ -179,15 +215,15 @@
                   <div class="work-row-content">
                     <p class="work-meta">
                       <span class="work-dates">2026 – Present</span>
-                      <span class="role-focus">Product · customer discovery</span>
+                      <span class="role-focus">Product · Customer Discovery</span>
                     </p>
                     <div class="work-product">
                       <h4>Adaptive Pressure Bar</h4>
                       <p>An ADHD productivity product for people whose plans fall apart by noon. The bar adapts pressure to the day, locks distracting apps until the work is done, and re-prioritizes the schedule.</p>
                     </div>
                     <ul class="bullets">
-                      <li>Ran 30+ customer discovery interviews and turned those pain points into product requirements.</li>
-                      <li>Co-authored the business proposal and pitched at 5+ competitions.</li>
+                      <li>Shaped the pressure bar from interviews, and helped start the prototype and the prediction work.</li>
+                      <li>Turned 30+ interviews into requirements, then co-wrote the proposal and pitched it 5+ times.</li>
                     </ul>
                   </div>
                 </div>
@@ -208,12 +244,12 @@
                   <div class="work-row-content">
                     <p class="work-meta">
                       <span class="work-dates">Summer 2026</span>
-                      <span class="role-focus">AI evaluation · RAG · Rails</span>
+                      <span class="role-focus">AI Evaluation · RAG · Rails</span>
                     </p>
                     <ul class="bullets">
-                      <li>Ran LLM evaluation experiments in Braintrust across 100+ conversations, then tightened production workflows with human confirmation.</li>
-                      <li>Built a RAG document-ingestion pipeline in Python and Ruby on Rails for files up to 45 MB.</li>
-                      <li>Owned Planned Content end to end: Rails APIs and Vue and TypeScript calendar interfaces, tested by 1,350+ beta users.</li>
+                      <li>Checked agent behavior in Braintrust across 100+ conversations, and traced where a tool call went wrong.</li>
+                      <li>Built a document pipeline for files up to 45 MB, and a RAG flow for Cici that suggests a schedule and waits for a yes.</li>
+                      <li>Owned Planned Content: Ruby APIs and a Vue calendar, in front of 1,350+ beta users.</li>
                     </ul>
                   </div>
                 </div>
@@ -237,9 +273,9 @@
                       <span class="role-focus">Research · Python · SQL</span>
                     </p>
                     <ul class="bullets">
-                      <li>Interviewed high school students at a $2.5M education startup for a Tinder-like college discovery app.</li>
-                      <li>Built Python and SQL pipelines for 100+ interview responses, with checks so the data could train models.</li>
-                      <li>Used Supabase dashboards on 5+ behavior metrics to see how demographics shaped university choice.</li>
+                      <li>Talked with high school students at a $2.5M startup building a swipe-style college app.</li>
+                      <li>Cleaned 100+ interviews in Python and SQL so the set could train models.</li>
+                      <li>Tracked 5+ behavior metrics in Supabase to see how background lined up with school choice.</li>
                     </ul>
                   </div>
                 </div>
@@ -260,11 +296,12 @@
                   <div class="work-row-content">
                     <p class="work-meta">
                       <span class="work-dates">Summer 2025</span>
-                      <span class="role-focus">Infrastructure · AWS · monitoring</span>
+                      <span class="role-focus">Infrastructure · AWS · Monitoring</span>
                     </p>
                     <ul class="bullets">
-                      <li>Automated provisioning across 15+ AWS EC2 instances with Terraform, Spacelift, Bash, and Ansible.</li>
-                      <li>Maintained 20+ GitLab repositories with Linux and Podman, and added Datadog monitoring and alerting.</li>
+                      <li>Stood up 15+ AWS EC2 instances with Terraform, Spacelift, Bash, and Ansible.</li>
+                      <li>Kept 20+ GitLab repos running on Linux and Podman, and added Datadog alerts.</li>
+                      <li>Wrote the Confluence guide for how the team ships and debugs.</li>
                     </ul>
                   </div>
                 </div>
@@ -285,11 +322,15 @@
                   <div class="work-row-content">
                     <p class="work-meta">
                       <span class="work-dates">Feb 2025 – Apr 2025</span>
-                      <span class="role-focus">React · student analytics</span>
+                      <span class="role-focus">React · Student Analytics</span>
                     </p>
+                    <div class="work-product">
+                      <h4>Student learning dashboard</h4>
+                      <p>Charts, search, and filters so educators can see how a student is doing.</p>
+                    </div>
                     <ul class="bullets">
-                      <li>Built a React dashboard with charts and filters so educators could see student learning metrics.</li>
-                      <li>Checked 30+ IEP datasets for quality issues and set the search and filter requirements.</li>
+                      <li>Built the React dashboard educators use to read learning metrics.</li>
+                      <li>Checked 30+ IEP datasets, then set the search and filters for looking a student up.</li>
                     </ul>
                   </div>
                 </div>
@@ -365,8 +406,8 @@
               <div class="flip-inner">
                 <div class="flip-face flip-front">
                   <button type="button" class="flip-open" aria-expanded="false">
-                    <h3 class="flip-title">Teaching Assistant</h3>
-                    <p class="meta">RAIK 370H · Raikes School · 2027</p>
+                    <h3 class="flip-title">Machine Learning Teaching Assistant</h3>
+                    <p class="meta">RAIK 370H · Raikes School · Jan 2027</p>
                     <span class="flip-hint">Flip</span>
                   </button>
                 </div>
@@ -381,7 +422,7 @@
                 <div class="flip-face flip-front">
                   <button type="button" class="flip-open" aria-expanded="false">
                     <h3 class="flip-title">College of Engineering Senator</h3>
-                    <p class="meta">ASUN · 2026 – now</p>
+                    <p class="meta">ASUN · Sep 2026 – now</p>
                     <span class="flip-hint">Flip</span>
                   </button>
                 </div>
@@ -419,6 +460,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=arrow2"></script>
+    <script src="script.js?v=full"></script>
   </body>
 </html>
