@@ -1150,6 +1150,14 @@ html[data-theme="light"] .bulb-toggle:focus-visible {
   border: 0;
 }
 
+.page-home .work-logo.is-pad {
+  background: #fff;
+}
+
+.page-home .work-logo.is-pad img {
+  object-fit: contain;
+}
+
 .page-home .work-name {
   display: flex;
   flex-wrap: wrap;
@@ -1449,22 +1457,6 @@ html[data-theme="light"] .bulb-toggle:focus-visible {
   background: var(--bg);
   color: var(--ink);
   padding: 1.25rem 1.2rem 1.15rem;
-}
-
-.page-home .involve-logo {
-  display: block;
-  width: 32px;
-  height: 32px;
-  margin: 0 0 0.75rem;
-  border-radius: 7px;
-  overflow: hidden;
-}
-
-.page-home .involve-logo img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
 }
 
 .page-home .involve-flip .flip-title {
