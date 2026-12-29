@@ -427,7 +427,7 @@ if (
     function show(next) {
       index = (next + total) % total;
       const n = String(index + 1).padStart(2, "0");
-      img.src = `${dir}/slide-${n}.jpg?v=full`;
+      img.src = `${dir}/slide-${n}.jpg?v=${dir === "assets/buoy" ? "buoy2" : "full"}`;
       img.alt = `${label}, slide ${index + 1} of ${total}`;
       if (count) count.textContent = n;
     }
