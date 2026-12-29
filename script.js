@@ -416,9 +416,10 @@ if (
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  const deck = document.querySelector("[data-deck]");
-  if (deck) {
+  document.querySelectorAll("[data-deck]").forEach((deck) => {
     const total = Number(deck.dataset.total) || 1;
+    const dir = deck.dataset.dir || "assets/buoy";
+    const label = deck.dataset.label || "Case";
     const img = deck.querySelector("img");
     const count = deck.querySelector("[data-count]");
     let index = 0;
@@ -426,8 +427,8 @@ if (
     function show(next) {
       index = (next + total) % total;
       const n = String(index + 1).padStart(2, "0");
-      img.src = `assets/buoy/slide-${n}.jpg?v=full`;
-      img.alt = `Buoy pitch, slide ${index + 1} of ${total}`;
+      img.src = `${dir}/slide-${n}.jpg?v=full`;
+      img.alt = `${label}, slide ${index + 1} of ${total}`;
       if (count) count.textContent = n;
     }
 
@@ -442,5 +443,55 @@ if (
         show(index - 1);
       }
     });
+  });
+
+  const cases = [...document.querySelectorAll("[data-case]")];
+  const caseTabs = [...document.querySelectorAll("[data-case-tab]")];
+  const caseCount = document.querySelector("[data-case-count]");
+  if (cases.length) {
+    let caseIndex = 0;
+
+    function syncCaseCopyHeights() {
+      const leads = cases.map((node) => node.querySelector(".case-lead"));
+      const points = cases.map((node) => node.querySelector(".case-points"));
+      leads.forEach((node) => {
+        if (node) node.style.minHeight = "";
+      });
+      points.forEach((node) => {
+        if (node) node.style.minHeight = "";
+      });
+      const leadHeight = Math.max(...leads.map((node) => node?.getBoundingClientRect().height || 0));
+      const pointsHeight = Math.max(...points.map((node) => node?.getBoundingClientRect().height || 0));
+      leads.forEach((node) => {
+        if (node) node.style.minHeight = `${leadHeight}px`;
+      });
+      points.forEach((node) => {
+        if (node) node.style.minHeight = `${pointsHeight}px`;
+      });
+    }
+
+    function showCase(next) {
+      caseIndex = (next + cases.length) % cases.length;
+      cases.forEach((node, i) => {
+        const on = i === caseIndex;
+        node.hidden = !on;
+        node.inert = !on;
+      });
+      caseTabs.forEach((tab, i) => {
+        const on = i === caseIndex;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", String(on));
+      });
+      if (caseCount) caseCount.textContent = String(caseIndex + 1).padStart(2, "0");
+    }
+
+    caseTabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => showCase(i));
+    });
+    document.querySelector("[data-case-prev]")?.addEventListener("click", () => showCase(caseIndex - 1));
+    document.querySelector("[data-case-next]")?.addEventListener("click", () => showCase(caseIndex + 1));
+    syncCaseCopyHeights();
+    window.addEventListener("resize", syncCaseCopyHeights);
+    document.fonts?.ready.then(syncCaseCopyHeights);
   }
 }
